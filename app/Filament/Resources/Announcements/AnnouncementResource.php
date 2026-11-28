@@ -20,6 +20,9 @@ class AnnouncementResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $modelLabel = 'Pengumuman';
+    protected static ?string $pluralModelLabel = 'Pengumuman';
+
     public static function form(Schema $schema): Schema
     {
         return AnnouncementForm::configure($schema);

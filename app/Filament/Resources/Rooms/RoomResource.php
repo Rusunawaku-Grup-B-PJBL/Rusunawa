@@ -22,6 +22,9 @@ class RoomResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'code';
 
+    protected static ?string $modelLabel = 'Kamar';
+    protected static ?string $pluralModelLabel = 'Kamar';
+
     public static function form(Schema $schema): Schema
     {
         return RoomForm::configure($schema);

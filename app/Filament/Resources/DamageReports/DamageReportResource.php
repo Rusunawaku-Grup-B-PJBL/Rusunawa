@@ -20,6 +20,9 @@ class DamageReportResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $modelLabel = 'Laporan Kerusakan';
+    protected static ?string $pluralModelLabel = 'Laporan Kerusakan';
+
     public static function form(Schema $schema): Schema
     {
         return DamageReportForm::configure($schema);

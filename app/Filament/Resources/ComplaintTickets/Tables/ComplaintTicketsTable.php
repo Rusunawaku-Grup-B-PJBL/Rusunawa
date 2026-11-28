@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class ComplaintTicketsTable
@@ -13,34 +14,29 @@ class ComplaintTicketsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('user.name')
-                    ->searchable(),
-                TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('category')
-                    ->badge(),
-                TextColumn::make('status')
-                    ->badge(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('user.name')->label('Pengirim')->searchable(),
+                TextColumn::make('title')->label('Judul')->searchable()->limit(50),
+                TextColumn::make('category')->label('Kategori')->badge(),
+                TextColumn::make('status')->label('Status')->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'selesai' => 'success',
+                        'diproses' => 'info',
+                        default => 'warning',
+                    }),
+                TextColumn::make('created_at')->label('Dikirim')->dateTime()->sortable(),
             ])
             ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                SelectFilter::make('status')->label('Status')->options([
+                    'dikirim' => 'Dikirim', 'diproses' => 'Diproses', 'selesai' => 'Selesai',
                 ]),
-            ]);
+                SelectFilter::make('category')->label('Kategori')->options([
+                    'fasilitas' => 'Fasilitas', 'kebersihan' => 'Kebersihan',
+                    'pelayanan' => 'Pelayanan', 'lainnya' => 'Lainnya',
+                ]),
+            ])
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

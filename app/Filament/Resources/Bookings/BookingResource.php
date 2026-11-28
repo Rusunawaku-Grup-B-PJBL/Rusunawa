@@ -22,6 +22,9 @@ class BookingResource extends Resource
 
     protected static ?string $recordTitleAttribute = null;
 
+    protected static ?string $modelLabel = 'Booking';
+    protected static ?string $pluralModelLabel = 'Booking';
+
     public static function form(Schema $schema): Schema
     {
         return BookingForm::configure($schema);

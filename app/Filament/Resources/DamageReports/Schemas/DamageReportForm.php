@@ -14,23 +14,36 @@ class DamageReportForm
         return $schema
             ->components([
                 Select::make('user_id')
+                    ->label('Pelapor')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('room_id')
-                    ->relationship('room', 'id')
+                    ->label('Kamar')
+                    ->relationship('room', 'code')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('category')
-                    ->options(['air' => 'Air', 'ac' => 'Ac', 'lampu' => 'Lampu'])
+                    ->label('Kategori')
+                    ->options(['air' => 'Air', 'ac' => 'AC', 'lampu' => 'Lampu'])
                     ->required(),
                 Textarea::make('description')
+                    ->label('Deskripsi')
                     ->required()
                     ->columnSpanFull(),
-                TextInput::make('photo_path'),
+                TextInput::make('photo_path')
+                    ->label('Foto')
+                    ->maxLength(255),
                 Select::make('status')
+                    ->label('Status')
                     ->options(['dilaporkan' => 'Dilaporkan', 'diproses' => 'Diproses', 'selesai' => 'Selesai'])
                     ->default('dilaporkan')
                     ->required(),
-                TextInput::make('technician_name'),
+                TextInput::make('technician_name')
+                    ->label('Nama teknisi')
+                    ->maxLength(100),
             ]);
     }
 }
