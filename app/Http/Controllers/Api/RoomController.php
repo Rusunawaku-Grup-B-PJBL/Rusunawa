@@ -11,7 +11,7 @@ class RoomController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        return RoomResource::collection(Room::query()->with('fasilitas')->orderBy('code')->get());
+        return RoomResource::collection(Room::query()->orderBy('code')->get());
     }
 
     public function show(Room $room): RoomResource
