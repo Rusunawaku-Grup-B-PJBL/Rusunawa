@@ -92,4 +92,27 @@ class BookingController extends Controller
 
         return (new BookingResource($booking))->response()->setStatusCode(201);
     }
+
+        public function cancel(Booking $booking): JsonResponse
+    {
+        // Booking milik orang lain dianggap tidak ada
+        abort_unless((int) $booking->user_id === (int) request()->user()->id, 404);
+
+        $booking = DB::transaction(function () use ($booking): Booking {
+            // Kunci baris agar status tidak berubah di tengah proses
+            $locked = Booking::query()->whereKey($booking->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->status !== 'aktif' || $locked->payment_status === 'terverifikasi') {
+                throw ValidationException::withMessages([
+                    'booking' => ['Booking ini tidak dapat dibatalkan.'],
+                ]);
+            }
+
+            $locked->update(['status' => 'dibatalkan']);
+
+            return $locked->load(['room', 'handovers']);
+        });
+
+        return (new BookingResource($booking))->response();
+    }
 }
