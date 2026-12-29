@@ -33,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/bookings/mine', [BookingController::class, 'mine']);
     Route::post('/bookings', [BookingController::class, 'store']);
+    Route::patch('/bookings/{booking}/cancel', [BookingController::class, 'cancel']);
 
     Route::get('/damage-reports/mine', [DamageReportController::class, 'mine']);
     Route::post('/damage-reports', [DamageReportController::class, 'store']);
